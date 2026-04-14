@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Tour Du lịch</title>
+</head>
+<body>
+<h2>Tạo mới Tour Du lịch</h2>
+<form th:action="@{/tour/create}" th:object="${tour}" method="post">
+
+    <div>
+        <label>Mã Tour:</label>
+        <input type="text" th:field="*{tourCode}" />
+        <span th:errors="*{tourCode}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Giá Người Lớn:</label>
+        <input type="number" th:field="*{adultPrice}" />
+        <span th:errors="*{adultPrice}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Giá Trẻ Em:</label>
+        <input type="number" th:field="*{childPrice}" />
+        <span th:errors="*{childPrice}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Ngày Khởi Hành:</label>
+        <input type="date" th:field="*{startDate}" />
+        <span th:errors="*{startDate}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Ngày Kết Thúc:</label>
+        <input type="date" th:field="*{endDate}" />
+        <span th:errors="*{endDate}" style="color:red"></span>
+    </div>
+
+    <button type="submit">Tạo Tour</button>
+</form>
+</body>
+</html>
